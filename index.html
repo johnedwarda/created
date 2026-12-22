@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CreatED apps</title>
+<meta name="claude:search" content="Developer website for CreatED, listing three apps for Google TV and Android TV: TV Drop, Mini Launcher and Key Remap. A dark, night-time page with a drawn TV showing an app row over a film, a section per app with its icon and features, and a privacy policy for each app.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Figtree:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0f17;--band:#111827;--panel:#172033;--ink:#f2f4f7;--dim:#a5adbb;--acc:#8ab4f8;--line:#26314a}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--acc)}
+h1,h2,h3{font-weight:800;line-height:1.05;margin:0}
+h1{font-size:clamp(36px,5.4vw,56px);letter-spacing:-.02em}
+h2{font-size:clamp(30px,4vw,44px);letter-spacing:-.01em}
+h3{font-size:24px}
+p{margin:0}
+.band{padding-block:clamp(36px,5vw,80px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+img,svg{max-width:100%;display:block}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:6px}
+
+/* Header */
+header{position:sticky;top:0;z-index:5;background:rgba(11,15,23,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:24px;padding:14px max(5vw,16px);max-width:none}
+.mark{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;color:var(--ink);text-decoration:none}
+.mark svg{width:30px;height:30px}
+.word{display:flex;align-items:baseline;line-height:1}
+.word .cur{font-family:"Dancing Script",cursive;font-weight:600;font-size:30px;letter-spacing:.01em}
+.word b{font-weight:800;font-size:23px;letter-spacing:.02em;margin-left:1px}
+nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:var(--ink);text-decoration:none;padding:10px 14px;border-radius:22px;font-weight:500}
+nav a:hover{background:var(--panel)}
+
+/* Hero */
+.hero{background:radial-gradient(120% 90% at 15% 0%,#22305a 0%,#121a2e 45%,var(--bg) 80%);padding-top:clamp(40px,6vw,88px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,64px);align-items:center}
+.hero p{color:var(--dim);font-size:19px;margin-top:20px;max-width:34em}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.chips a{display:flex;align-items:center;gap:10px;background:var(--panel);color:var(--ink);text-decoration:none;padding:10px 18px 10px 10px;border-radius:30px;font-weight:700;min-height:44px}
+.chips a:hover{background:#1f2b44}
+.chips svg{width:30px;height:30px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* Apps */
+.app{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:start;padding-block:clamp(32px,4vw,56px);border-top:1px solid var(--line)}
+.app:first-of-type{border-top:0}
+.id{display:flex;gap:18px;align-items:center}
+.icon{width:84px;height:84px;flex:none;border-radius:50%;background:#2a2d33;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.icon svg{width:62%;height:62%}
+.tag{color:var(--dim);margin-top:6px}
+.needs{margin-top:20px;font-size:15px;color:var(--dim)}
+.needs b{color:var(--ink);font-weight:500}
+ul.feat{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 28px}
+ul.feat li{padding-left:28px;position:relative}
+ul.feat li::before{content:"";position:absolute;left:0;top:.5em;width:12px;height:12px;border-radius:50%;background:var(--acc)}
+ul.feat b{display:block;font-weight:700}
+ul.feat span{color:var(--dim);font-size:16px}
+@media(max-width:860px){.app{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){ul.feat{grid-template-columns:minmax(0,1fr)}}
+
+/* Privacy */
+.privacy{background:var(--band)}
+.privacy .lead{color:var(--dim);margin-top:14px;max-width:44em}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.facts div{background:var(--panel);border-radius:16px;padding:20px}
+.facts b{display:block;font-size:30px;font-weight:800;color:var(--acc);line-height:1.1}
+.facts span{color:var(--dim);font-size:15px}
+.policy{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:44px}
+.policy h3{display:flex;gap:12px;align-items:center}
+.policy h3 .icon{width:44px;height:44px;box-shadow:none}
+.policy dl{margin:16px 0 0}
+.policy dt{font-weight:700;margin-top:14px}
+.policy dd{margin:4px 0 0;color:var(--dim);font-size:16px}
+.eff{margin-top:36px;color:var(--dim);font-size:15px}
+@media(max-width:860px){.facts,.policy{grid-template-columns:minmax(0,1fr)}}
+
+footer{border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;color:var(--dim);font-size:15px}
+@media(prefers-reduced-motion:no-preference){.chips a,nav a{transition:background .15s}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="mark" href="#top" aria-label="CreatED home">
+      <svg viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="5" width="26" height="17" rx="4" fill="none" stroke="#8ab4f8" stroke-width="2.6"/><rect x="10" y="25" width="10" height="2.4" rx="1.2" fill="#8ab4f8"/><circle cx="15" cy="13.5" r="3.2" fill="#f2f4f7"/></svg>
+      <span class="word"><span class="cur">Creat</span><b>ED</b></span>
+    </a>
+    <nav aria-label="Sections">
+      <a href="#apps">Apps</a>
+      <a href="#privacy">Privacy</a>
+    </nav>
+  </div>
+</header>
+
+<section class="band hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Small, focused apps for Google TV</h1>
+      <p>CreatED makes TV apps that do one job well, work entirely with the remote, and keep everything on your TV.</p>
+      <div class="chips" id="chips"></div>
+    </div>
+
+    <!-- A TV at night: a film plays while Mini Launcher's row of apps sits over it. -->
+    <svg viewBox="0 0 720 470" role="img" aria-label="A TV showing a film, with a row of round app icons over the bottom of the picture">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#28457e"/><stop offset="1" stop-color="#e89b6b"/></linearGradient>
+        <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b5b8c"/><stop offset="1" stop-color="#14223d"/></linearGradient>
+        <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".75"/></linearGradient>
+        <linearGradient id="bezel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2f38"/><stop offset="1" stop-color="#14171d"/></linearGradient>
+        <clipPath id="scr"><rect x="34" y="28" width="652" height="368" rx="6"/></clipPath>
+      </defs>
+      <!-- Glow on the wall behind the TV -->
+      <ellipse cx="360" cy="220" rx="350" ry="210" fill="#8ab4f8" opacity=".08"/>
+      <!-- Stand and its shadow -->
+      <ellipse cx="360" cy="458" rx="190" ry="9" fill="#000" opacity=".45"/>
+      <path d="M300 418 L284 452 H436 L420 418 Z" fill="#1b1f27"/>
+      <path d="M284 452 H436 L432 446 H288 Z" fill="#3a404c"/>
+      <!-- Bezel -->
+      <rect x="22" y="16" width="676" height="404" rx="14" fill="url(#bezel)"/>
+      <rect x="22.5" y="16.5" width="675" height="403" rx="13.5" fill="none" stroke="#4a5160" stroke-opacity=".6"/>
+      <!-- The film: dusk over the sea, hills, a sailing boat -->
+      <g clip-path="url(#scr)">
+        <rect x="34" y="28" width="652" height="368" fill="url(#sky)"/>
+        <circle cx="470" cy="215" r="46" fill="#ffd9a0"/>
+        <circle cx="470" cy="215" r="80" fill="#ffd9a0" opacity=".18"/>
+        <path d="M34 232 C120 190 190 205 260 222 C330 238 380 200 450 208 C540 218 600 190 686 210 V260 H34 Z" fill="#6b5a86" opacity=".7"/>
+        <path d="M34 248 C140 222 220 240 300 246 C400 254 470 228 560 236 C620 241 660 232 686 236 V270 H34 Z" fill="#4a3f69"/>
+        <rect x="34" y="258" width="652" height="140" fill="url(#sea)"/>
+        <path d="M430 262 h80 M400 280 h140 M420 300 h100 M445 320 h50" stroke="#ffd9a0" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/>
+        <path d="M206 250 L206 196 L240 246 Z" fill="#f4efe6"/>
+        <path d="M203 250 L203 206 L178 246 Z" fill="#d9d2c4"/>
+        <path d="M168 252 H250 L238 266 H182 Z" fill="#2a2338"/>
+        <rect x="34" y="250" width="652" height="146" fill="url(#shade)"/>
+        <!-- Mini Launcher's overlay row -->
+        <g id="row"></g>
+      </g>
+      <!-- Light edge on the screen glass -->
+      <path d="M40 34 L250 34 L120 200 L40 300 Z" fill="#fff" opacity=".035"/>
+    </svg>
+  </div>
+</section>
+
+<section class="band" id="apps">
+  <div class="wrap">
+    <h2>Apps</h2>
+    <div id="list"></div>
+  </div>
+</section>
+
+<section class="band privacy" id="privacy">
+  <div class="wrap">
+    <h2>Privacy policy</h2>
+    <p class="lead">This policy covers TV Drop, Mini Launcher and Key Remap. Each app works only on your TV and on your home network. None of them has an account, ads or analytics, and none sends anything to CreatED or to anyone else.</p>
+    <div class="facts">
+      <div><b>None</b><span>Personal data collected, shared or sold, by any of the apps</span></div>
+      <div><b>No ads</b><span>No advertising or analytics in any app</span></div>
+      <div><b>On your TV</b><span>Settings stay on the TV and go when you uninstall; received files stay in Downloads until you delete them</span></div>
+    </div>
+    <div class="policy" id="policy"></div>
+    <p class="eff">Effective 23 December 2026. If this policy changes, the new version will be posted on this page with a new date.</p>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <span>© 2026 CreatED</span>
+    <span>Google TV and Android TV are trademarks of Google LLC.</span>
+  </div>
+</footer>
+
+<script>
+{
+  // App icons, drawn from the apps' own launcher vectors.
+  const icons = {
+    drop: '<svg viewBox="7 13 34 30" aria-hidden="true"><path fill="none" stroke="#fff" stroke-width="2.64" d="M11.04,15.72 H36.96 A2.04,2.04 0 0,1 39,17.76 V32.16 A2.04,2.04 0 0,1 36.96,34.2 H11.04 A2.04,2.04 0 0,1 9,32.16 V17.76 A2.04,2.04 0 0,1 11.04,15.72 Z"/><path fill="#fff" d="M19.2,38.4 H28.8 A0.96,0.96 0 0,1 28.8,40.32 H19.2 A0.96,0.96 0 0,1 19.2,38.4 Z"/><path fill="#fff" d="M24,18 L27.98,25.14 A4.56,4.56 0 1,1 20.02,25.14 Z"/></svg>',
+    launcher: '<svg viewBox="20 30 68 44" aria-hidden="true"><path fill="#fff" d="M24,40h16v16h-16z M46,40h16v16h-16z M68,40h16v16h-16z"/><path fill="#8a8a8a" d="M24,64h60v3h-60z"/></svg>',
+    remap: '<svg viewBox="8 6 30 36" aria-hidden="true"><path fill="none" stroke="#fff" stroke-width="2.4" d="M14.88,7.92 H19.68 A3.12,3.12 0 0,1 22.8,11.04 V36.96 A3.12,3.12 0 0,1 19.68,40.08 H14.88 A3.12,3.12 0 0,1 11.76,36.96 V11.04 A3.12,3.12 0 0,1 14.88,7.92 Z"/><path fill="none" stroke="#fff" stroke-width="1.92" d="M13.2,14.4 a4.08,4.08 0 1,0 8.16,0 a4.08,4.08 0 1,0 -8.16,0 Z"/><path fill="#fff" d="M15.84,14.4 a1.44,1.44 0 1,0 2.88,0 a1.44,1.44 0 1,0 -2.88,0 Z M13.3,24.96 a1.34,1.34 0 1,0 2.69,0 a1.34,1.34 0 1,0 -2.69,0 Z M18.58,24.96 a1.34,1.34 0 1,0 2.69,0 a1.34,1.34 0 1,0 -2.69,0 Z M13.3,30.72 a1.34,1.34 0 1,0 2.69,0 a1.34,1.34 0 1,0 -2.69,0 Z M18.58,30.72 a1.34,1.34 0 1,0 2.69,0 a1.34,1.34 0 1,0 -2.69,0 Z"/><path fill="none" stroke="#fff" stroke-width="2.4" d="M29.76,15.84 A8.16,8.16 0 0,1 29.76,32.16"/><path fill="#fff" d="M25.68,32.16 L30.78,28.9 L30.78,35.42 Z"/></svg>'
+  };
+
+  const apps = [
+    {
+      id: 'tv-drop', icon: 'drop', name: 'TV Drop',
+      tag: 'Send files to your TV from any phone, tablet or computer on the same network.',
+      feat: [
+        ['Scan and send', 'Scan the QR code on the TV, or open its address in any browser, and drop files in. No app needed on the sender.'],
+        ['Saved to Downloads', 'Photos, videos, music, documents and APKs land in the TV\u2019s Downloads folder.'],
+        ['Open them on the TV', 'Received files are listed beside the QR code. OK opens one, hold OK for more.'],
+        ['Background receiving', 'Optional: keep receiving after you leave the app, including when the TV turns on. Off by default.']
+      ]
+    },
+    {
+      id: 'mini-launcher', icon: 'launcher', name: 'Mini Launcher',
+      tag: 'A clean app list, and a row of your apps over whatever you\u2019re watching.',
+      feat: [
+        ['App switcher', 'Press Home inside any app and a row of up to 10 apps slides up over it, while it keeps playing.'],
+        ['Full app list', 'Press Down, or Home again, for every app as round icons, with the time, date and Settings.'],
+        ['Favourites first', 'Pin apps to the front and put them in your own order. The rest follow by when you last used them.'],
+        ['Runs beside Google TV', 'It doesn\u2019t replace your TV\u2019s home screen, so Google TV keeps working as normal.']
+      ]
+    },
+    {
+      id: 'key-remap', icon: 'remap', name: 'Key Remap',
+      tag: 'Make any remote button open the app you want, or do something else.',
+      feat: [
+        ['Press, then pick', 'Choose Add a remap, press a remote button, then pick an app or a function.'],
+        ['18 functions', 'Recent apps, Play/Pause, Next, Volume, Mute, Settings, Screenshot, Do nothing and more.'],
+        ['Brand buttons too', 'Tells apart buttons that report the same code, like several app buttons on Sony remotes.'],
+        ['Always safe', 'Arrows, OK, Back and Home can never be remapped, so you can always get around the TV.']
+      ]
+    }
+  ];
+
+  const needs = '<b>Google TV or Android TV</b> \u00b7 Android 10 or later';
+
+  document.getElementById('chips').innerHTML = apps.map(a =>
+    `<a href="#${a.id}"><span class="icon" style="width:30px;height:30px;box-shadow:none">${icons[a.icon]}</span>${a.name}</a>`).join('');
+
+  document.getElementById('list').innerHTML = apps.map(a => `
+    <article class="app" id="${a.id}">
+      <div>
+        <div class="id"><div class="icon">${icons[a.icon]}</div><h3>${a.name}</h3></div>
+        <p class="tag">${a.tag}</p>
+        <p class="needs">${needs}</p>
+      </div>
+      <ul class="feat">${a.feat.map(([t, d]) => `<li><b>${t}</b><span>${d}</span></li>`).join('')}</ul>
+    </article>`).join('');
+
+  const policy = [
+    {
+      icon: 'drop', name: 'TV Drop', items: [
+        ['What it handles', 'Files you send to the TV from devices on your network, saved in the TV\u2019s Downloads folder.'],
+        ['Network use', 'It runs a small web server on your local network, port 8080, so devices there can send files. It doesn\u2019t connect to any server on the internet. Anyone on the same network can send files while it\u2019s receiving.'],
+        ['Installing apps', 'If you send an APK, Android asks you to confirm before anything is installed.'],
+        ['Deleting', 'Delete received files from the app\u2019s list or from Downloads.']
+      ]
+    },
+    {
+      icon: 'launcher', name: 'Mini Launcher', items: [
+        ['Accessibility service', 'Used only for the app switcher, and only if you turn it on. It sees remote button presses, to catch Home, and the name of the app that\u2019s open. It doesn\u2019t read what\u2019s shown inside apps or anything you type.'],
+        ['Stored on the TV', 'Your favourites and when you last used each app, to order the list.'],
+        ['Network use', 'None. Mini Launcher has no internet access.']
+      ]
+    },
+    {
+      icon: 'remap', name: 'Key Remap', items: [
+        ['Accessibility service', 'Needed to change what buttons do, and only if you turn it on. It sees which remote buttons you press, so it can catch the ones you remapped. It doesn\u2019t read the screen or anything you type.'],
+        ['Stored on the TV', 'Your remaps. Button presses aren\u2019t recorded.'],
+        ['Network use', 'None. Key Remap has no internet access.']
+      ]
+    }
+  ];
+
+  document.getElementById('policy').innerHTML = policy.map(p => `
+    <div>
+      <h3><span class="icon">${icons[p.icon]}</span>${p.name}</h3>
+      <dl>${p.items.map(([t, d]) => `<dt>${t}</dt><dd>${d}</dd>`).join('')}</dl>
+    </div>`).join('');
+
+  // The overlay row on the drawn TV: round app icons, one focused with its name below.
+  const tiles = ['#3d8bfd', '#d93a3a', '#2a2d33', '#f07a1a', '#2a2d33', '#1f6fd6', '#7c3aed', '#2a2d33'];
+  const glyph = { 2: 'drop', 4: 'remap', 7: 'launcher' };
+  const r = 26, gap = 18, y = 336, total = tiles.length * 2 * r + (tiles.length - 1) * gap, x0 = 360 - total / 2 + r;
+  let row = '<rect x="34" y="296" width="652" height="100" fill="#05070c" opacity=".35"/>';
+  tiles.forEach((c, i) => {
+    const cx = x0 + i * (2 * r + gap), focus = i === 2, s = focus ? 1.15 : 1;
+    row += `<g transform="translate(${cx} ${y}) scale(${s})">`;
+    if (focus) row += `<circle r="${r + 4}" fill="none" stroke="#fff" stroke-width="2.5"/>`;
+    row += `<circle r="${r}" fill="${c}"/>`;
+    if (glyph[i]) row += `<g transform="translate(${-r * .62} ${-r * .62}) scale(${r * 1.24 / 100})"><svg width="100" height="100" ${icons[glyph[i]].slice(5, icons[glyph[i]].indexOf('>'))}>${icons[glyph[i]].slice(icons[glyph[i]].indexOf('>') + 1, -6)}</svg></g>`;
+    else row += `<circle r="${r * .42}" fill="#fff" opacity=".28"/>`; // other apps: plain shapes, no real logos
+    row += '</g>';
+    if (focus) row += `<text x="${cx}" y="${y + r * s + 22}" text-anchor="middle" fill="#fff" font-family="Figtree,sans-serif" font-weight="700" font-size="15">TV Drop</text>`;
+  });
+  document.getElementById('row').innerHTML = row;
+}
+</script>
+</body>
+</html>
